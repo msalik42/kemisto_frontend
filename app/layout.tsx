@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
+  icons: { icon: "/icon.svg", shortcut: "/favicon.ico", apple: "/apple-touch-icon.png" },
+  manifest: "/site.webmanifest",
   title: "Kemisto | Your neighbourhood pharmacy",
   robots: { index: true, follow: true },
 };

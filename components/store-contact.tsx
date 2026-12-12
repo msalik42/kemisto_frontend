@@ -99,7 +99,7 @@ export function StoreFooter({ store }: { store: PublicStore }) {
             Stock information is for enquiries. Contact the pharmacy to confirm
             availability.
           </span>
-          <span>Website powered by Kemisto</span>
+          <a className="kemisto-powered" href="https://kemisto.com" target="_blank" rel="noopener noreferrer"><span>Website powered by</span><img className="kemisto-logo" src="/branding/kemisto-horizontal-white.svg" alt="Kemisto.com" width={220} height={38} /></a>
         </div>
       </div>
     </footer>
