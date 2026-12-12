@@ -7,6 +7,11 @@ export type PublicStore = {
   email: string;
   hours: string;
   openingHours?: import("./opening-hours").WeeklyHours | null;
+  location?: {
+    latitude: number;
+    longitude: number;
+    accuracyMeters: number | null;
+  } | null;
   stockUpdatedAt: string | null;
   template: string;
   logo: string;
@@ -38,6 +43,13 @@ export function telephone(phone: string) {
   return "tel:" + phone.replace(/[^+0-9]/g, "");
 }
 export function directions(store: PublicStore) {
+  if (store.location)
+    return (
+      "https://www.google.com/maps/dir/?api=1&destination=" +
+      encodeURIComponent(
+        store.location.latitude + "," + store.location.longitude,
+      )
+    );
   return (
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent(

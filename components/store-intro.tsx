@@ -79,7 +79,7 @@ export function StoreIntro({ store }: { store: PublicStore }) {
               legacy={store.hours}
               compact
             />
-            {store.address && (
+            {(store.address || store.location) && (
               <a
                 className="text-link"
                 href={directions(store)}

@@ -9,3 +9,5 @@ All twelve templates use their own primary, hover, soft surface, ink, muted, bor
 Run `npm run build` to check production compilation and types. API integration tests cover photo validation, persistence, public rendering data and removal. Browser visual verification requires an available browser host.
 
 Weekly schedules are managed in the business admin under Website & profile. The homepage offers an expandable weekly list, and the contact section shows all seven days with today highlighted in IST. Overnight periods explicitly show next-day closing. Existing text hours remain visible until a weekly schedule is saved.
+
+A saved branch location adds a map link to the public contact details. Directions use validated latitude/longitude when available and fall back to the pharmacy address otherwise. Customers are not asked for geolocation by the storefront.

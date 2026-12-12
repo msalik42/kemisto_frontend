@@ -1,5 +1,12 @@
 import StoreHours from "./store-hours";
-import { ArrowUpRight, Cross, Mail, MapPin, Phone } from "lucide-react";
+import {
+  ArrowUpRight,
+  Cross,
+  Mail,
+  MapPin,
+  MapPinned,
+  Phone,
+} from "lucide-react";
 import type { PublicStore } from "../lib/store";
 import { directions, telephone } from "../lib/store";
 export function StoreContact({ store }: { store: PublicStore }) {
@@ -20,7 +27,7 @@ export function StoreContact({ store }: { store: PublicStore }) {
           Have a question about a medicine? Speak directly with our pharmacy
           team before making the trip.
         </p>
-        {store.address && (
+        {(store.address || store.location) && (
           <a
             className="button"
             href={directions(store)}
@@ -38,6 +45,17 @@ export function StoreContact({ store }: { store: PublicStore }) {
             <MapPin size={20} aria-hidden="true" />
             <span>{store.address}</span>
           </p>
+        )}
+        {store.location && (
+          <a
+            className="icon-line"
+            href={directions(store)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MapPinned size={20} aria-hidden="true" />
+            View store location on map
+          </a>
         )}
         <StoreHours schedule={store.openingHours} legacy={store.hours} />
         {store.phone && (
