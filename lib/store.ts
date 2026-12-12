@@ -19,6 +19,12 @@ export const templateNames = [
   "Modern Purple",
   "Minimal Navy",
   "Natural Olive",
+  "Midnight Blue",
+  "Forest After Dark",
+  "Plum Night",
+  "Warm Sand",
+  "Coastal Sky",
+  "Slate Studio",
 ];
 export function templateClass(name: string) {
   return (
