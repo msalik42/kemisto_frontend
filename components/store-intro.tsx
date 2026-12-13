@@ -24,6 +24,11 @@ export function StoreIntro({ store }: { store: PublicStore }) {
               ? "Your pharmacy in " + store.city
               : "Your neighbourhood pharmacy"}
           </p>
+          <StoreHours
+            schedule={store.openingHours}
+            legacy={store.hours}
+            statusOnly
+          />
           <h1 id="welcome-title">
             A familiar place.
             <br />

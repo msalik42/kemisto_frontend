@@ -1076,6 +1076,45 @@ dd:last-child {
   width: 100%;
   min-width: 0;
 }
+.current-hours .opening-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.opening-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+  background: var(--soft);
+  color: var(--muted);
+}
+.opening-status[data-state="open"] .opening-status-badge {
+  background: var(--stock-positive-bg);
+  color: var(--stock-positive);
+}
+.opening-status[data-state="closed"] .opening-status-badge {
+  background: var(--stock-negative-bg);
+  color: var(--stock-negative);
+}
+.opening-status-badge > span {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.opening-status-detail {
+  color: var(--muted);
+}
 .public-hours-title {
   color: var(--ink);
   font-weight: 600;
@@ -1087,7 +1126,7 @@ dd:last-child {
 }
 .public-hours-week dl > div {
   display: grid;
-  grid-template-columns: 110px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 16px;
   padding-block: 8px;
   border-bottom: 1px solid var(--line);
@@ -1100,6 +1139,7 @@ dd:last-child {
 }
 .public-hours-week dd {
   text-align: right;
+  overflow-wrap: anywhere;
 }
 .public-hours-week .is-today > * {
   color: var(--ink);
@@ -1119,7 +1159,7 @@ dd:last-child {
   position: relative;
 }
 .compact-hours summary {
-  min-height: 44px;
+  min-height: 48px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1128,6 +1168,35 @@ dd:last-child {
   cursor: pointer;
   color: var(--muted);
   font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+.hours-summary-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.hours-summary-day {
+  font-weight: 600;
+  color: var(--ink);
+}
+.hours-summary-times {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.compact-hours summary > .lucide {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+.compact-hours[open] > summary {
+  border-radius: 4px 4px 0 0;
+}
+.visit-strip > div > div {
+  min-width: 0;
+  flex: 1;
 }
 .compact-hours summary::-webkit-details-marker {
   display: none;
@@ -1136,30 +1205,20 @@ dd:last-child {
   transform: rotate(180deg);
 }
 .compact-hours .public-hours-week {
-  position: absolute;
-  z-index: 12;
+  position: static;
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 20px;
-  top: calc(100% + 8px);
-  left: 0;
-  width: min(360px, 100%);
-  box-shadow: 0 8px 24px #152a3314;
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  padding: 12px;
+  width: 100%;
 }
 .contact-details > .public-hours {
   margin-block: 8px;
 }
 @media (max-width: 760px) {
-  .compact-hours .public-hours-week {
-    position: static;
-    width: 100%;
-    margin-top: 8px;
-    box-shadow: none;
-  }
   .public-hours-week dl > div {
-    grid-template-columns: 100px minmax(0, 1fr);
     gap: 8px;
   }
 }
@@ -1181,4 +1240,7 @@ img.kemisto-logo {
   min-height: 44px;
   text-decoration: none;
 }
-.kemisto-powered:focus-visible { outline: 3px solid #1e40af; outline-offset: 4px; }
+.kemisto-powered:focus-visible {
+  outline: 3px solid #1e40af;
+  outline-offset: 4px;
+}

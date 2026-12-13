@@ -10,4 +10,10 @@ Run `npm run build` to check production compilation and types. API integration t
 
 Weekly schedules are managed in the business admin under Website & profile. The homepage offers an expandable weekly list, and the contact section shows all seven days with today highlighted in IST. Overnight periods explicitly show next-day closing. Existing text hours remain visible until a weekly schedule is saved.
 
+Compact opening-hours controls use native keyboard-accessible details/summary and expand inline on every screen size, rather than opening a floating panel over neighbouring content. Saved weekly rows are displayed even when an incomplete schedule prevents live-status calculation; missing days are labelled Not provided. Stores with legacy text hours get an expandable details panel too. No weekly timetable is guessed from legacy text.
+
+Opening status is calculated from the regular weekly schedule in Asia/Kolkata, not the visitor's timezone. It appears separately in the pharmacy introduction as Open now or Closed, plus the next closing/opening time. Opening hours blocks contain only the schedule, without a status badge. Split shifts, overnight spillover (including Sunday into Monday), 24-hour days and continuous adjacent shifts are supported. Opening is inclusive and closing exclusive. Without a structured schedule the introduction shows Hours not confirmed; legacy text remains in the opening-hours areas and no status is guessed from free text.
+
+The initial status is rendered on the server. Its timestamp is passed to the client to keep hydration consistent at time boundaries. The status and highlighted day refresh at each minute boundary and when a visitor returns to the tab, without a page reload. A schedule changed in admin is fetched on the next storefront request. Run `npm test` for deterministic schedule boundary tests, then `npm run typecheck` and `npm run build`.
+
 A saved branch location adds a map link to the public contact details. Directions use validated latitude/longitude when available and fall back to the pharmacy address otherwise. Customers are not asked for geolocation by the storefront.
