@@ -6,7 +6,7 @@
     "build": "next build",
     "start": "next start -p 3002",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --test-isolation=none tests/opening-status.test.cjs"
+    "test": "node --test --test-isolation=none tests/*.test.cjs"
   },
   "dependencies": {
     "lucide-react": "^1.47.0",
