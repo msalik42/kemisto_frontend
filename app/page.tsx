@@ -2,7 +2,7 @@ import Link from "next/link";
 import Form from "next/form";
 import { StoreIntro } from "../components/store-intro";
 import { StoreContact, StoreFooter } from "../components/store-contact";
-import { templateClass, telephone, type PublicStore } from "../lib/store";
+import { templateClass, telephone } from "../lib/store";
 import Tracker from "./tracker";
 import {
   Cross,
@@ -14,53 +14,30 @@ import {
 } from "lucide-react";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { resolveStore } from "../lib/resolve";
+import type { Metadata } from "next";
+import { loadStoreListing, type StoreSearch } from "../lib/store-listing";
+import { storeMetadata } from "../lib/store-metadata";
 export const dynamic = "force-dynamic";
-type Listing = {
-  store: PublicStore;
-  medicines: {
-    id: number;
-    name: string;
-    pack: string;
-    inStock: boolean;
-    price: string | null;
-  }[];
-  total: number;
-  page: number;
-  pageSize: number;
-  licences: { id: number; number: string; holder: string; premises: string }[];
-  pharmacists: {
-    id: number;
-    name: string;
-    qualification: string;
-    registration: string;
-    photo: string;
-  }[];
-};
-export default async function Store({
+type StorePageProps = { searchParams: Promise<StoreSearch> };
+async function listingForRequest(searchParams: Promise<StoreSearch>) {
+  const [requestHeaders, search] = await Promise.all([headers(), searchParams]);
+  return loadStoreListing(
+    requestHeaders.get("host") || "",
+    search.q || "",
+    search.page || "1",
+  );
+}
+export async function generateMetadata({
   searchParams,
-}: {
-  searchParams: Promise<{ q?: string; page?: string }>;
-}) {
-  const host = (await headers()).get("host") || "";
-  const slug = await resolveStore(host);
-  if (!slug) notFound();
+}: StorePageProps): Promise<Metadata> {
+  const listing = await listingForRequest(searchParams);
+  return storeMetadata(listing.data?.store);
+}
+export default async function Store({ searchParams }: StorePageProps) {
   const search = await searchParams;
-  const query = new URLSearchParams({
-    q: (search.q || "").slice(0, 100),
-    page: /^\d+$/.test(search.page || "") ? search.page! : "1",
-  });
-  let response: Response;
-  try {
-    response = await fetch(
-      (process.env.API_URL || "http://127.0.0.1:4000") +
-        "/public/stores/" +
-        slug +
-        "?" +
-        query,
-      { cache: "no-store", signal: AbortSignal.timeout(10000) },
-    );
-  } catch {
+  const listing = await listingForRequest(searchParams);
+  if (listing.status === 404) notFound();
+  if (listing.unreachable)
     return (
       <main className="notice">
         <h1>We&apos;ll be back shortly.</h1>
@@ -70,9 +47,7 @@ export default async function Store({
         </p>
       </main>
     );
-  }
-  if (response.status === 404) notFound();
-  if (!response.ok)
+  if (!listing.data)
     return (
       <main className="notice">
         <h1>We couldn&apos;t load this pharmacy.</h1>
@@ -87,7 +62,7 @@ export default async function Store({
     total,
     page,
     pageSize = 8,
-  }: Listing = await response.json();
+  } = listing.data;
   const href = (page: number) =>
     "?" +
     new URLSearchParams({ q: search.q || "", page: String(page) }) +
